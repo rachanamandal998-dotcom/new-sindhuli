@@ -1,0 +1,50 @@
+.filter-chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  margin: 0 -1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  scrollbar-width: none;
+}
+
+@media (min-width: 640px) {
+  .filter-chips { margin: 0; padding-left: 0; padding-right: 0; }
+}
+
+.filter-chips::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+@media (min-width: 640px) {
+  .filter-chip { padding: 0.5rem 1rem; font-size: 0.875rem; }
+}
+
+.filter-chip:active { transform: scale(0.95); }
+
+.filter-chip--active {
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(221, 36, 118, 0.25);
+  border-color: transparent;
+}
+
+.filter-chip--inactive {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.filter-chip--inactive:hover {
+  background: hsl(var(--accent));
+  color: hsl(var(--primary));
+}

@@ -1,5 +1,6 @@
 import { Home, ShoppingBag, Package, Heart, User } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import "./BottomNav.css";
 
 const tabs = [
   { icon: Home, label: "Home", to: "/" },
@@ -13,17 +14,15 @@ const BottomNav = () => {
   const { pathname } = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-card/80 backdrop-blur-xl md:hidden">
-      <div className="flex items-center justify-around py-2">
+    <nav className="bottomnav">
+      <div className="bottomnav__inner">
         {tabs.map((t) => {
           const isActive = t.to === "/" ? pathname === "/" : pathname.startsWith(t.to) && t.to !== "#";
           return (
             <Link
               key={t.label}
               to={t.to}
-              className={`flex flex-col items-center gap-0.5 px-3 py-1 text-[10px] font-semibold transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground"
-              }`}
+              className={`bottomnav__tab ${isActive ? "bottomnav__tab--active" : ""}`}
             >
               <t.icon size={22} strokeWidth={isActive ? 2.5 : 1.8} />
               {t.label}

@@ -8,13 +8,14 @@ import FloatingCart from "../component/FloatingCart";
 import TopNav from "../component/TopNav";
 import HeroSection from "../component/HeroSection";
 import FilterChips from "../component/FilterChips";
+import "./Explore.css";
 
 const Explore = () => (
-  <div className="min-h-screen bg-background pb-20 md:pb-8">
+  <div className="explore">
     <TopNav />
     <HeroSection />
 
-    <main className="mx-auto max-w-7xl space-y-4 sm:space-y-6 px-4 md:px-6 py-5 sm:py-6">
+    <main className="explore__main">
       <FilterChips />
       <VendorCarousel />
       <ProductGrid />

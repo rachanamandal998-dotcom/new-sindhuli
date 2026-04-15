@@ -1,0 +1,63 @@
+/* VendorCarousel.css */
+
+.vendor-carousel__title {
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  
+  /* Applying your Deep Red brand color */
+  color: #d32f2f; 
+  
+  padding-left: 0.25rem;
+  border-left: 4px solid #FF9000; /* Adding a brand orange accent line */
+}
+
+@media (min-width: 640px) {
+  .vendor-carousel__title { 
+    margin-bottom: 1.5rem; 
+    font-size: 1.5rem; 
+  }
+}
+
+.vendor-carousel__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1.25rem; /* Space for the hover shadow */
+  padding-top: 0.5rem;
+  
+  /* Negative margin helps the cards bleed to the edge of the screen on mobile */
+  margin: 0 -1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  
+  /* Clean scrolling */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  scroll-snap-type: x proximity; /* Snaps cards into place */
+  scroll-behavior: smooth;
+}
+
+.vendor-carousel__track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Individual Card Snap Point */
+.vendor-carousel__track > * {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .vendor-carousel__track { 
+    gap: 1.25rem; 
+    margin: 0; 
+    padding-left: 0; 
+    padding-right: 0; 
+  }
+}
+
+/* Optional: Add a subtle fade effect on the right side to indicate more items */
+.vendor-carousel__track::after {
+  content: "";
+  padding-right: 1rem;
+}

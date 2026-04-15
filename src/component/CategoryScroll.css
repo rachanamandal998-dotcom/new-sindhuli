@@ -1,0 +1,81 @@
+/* CategoryScroll.css */
+
+.category-scroll {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding: 0.5rem 1rem 1rem 1rem; /* Extra bottom padding for shadows */
+  margin: 0 -1rem;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .category-scroll {
+    gap: 0.8rem;
+    margin: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.category-scroll::-webkit-scrollbar { display: none; }
+
+.category-scroll__chip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  
+  /* Matches Card Styling */
+  border: 1px solid #f0e0d0;
+  background: #fff8f0; 
+  
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  
+  /* Deep Red Text Color */
+  color: #d32f2f; 
+  
+  box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .category-scroll__chip {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* THE MODERN GRADIENT HOVER */
+.category-scroll__chip:hover {
+  /* Text turns white on hover */
+  color: #ffffff;
+  
+  /* Your Modern Gradient Background */
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  
+  border-color: transparent;
+  box-shadow: 0 6px 15px rgba(221, 36, 118, 0.25);
+  transform: translateY(-2px);
+}
+
+.category-scroll__chip:active { 
+  transform: scale(0.92); 
+}
+
+.category-scroll__emoji { 
+  font-size: 1.1rem;
+  /* Keeps emoji visible but slightly desaturated to let text shine */
+  filter: saturate(1.2); 
+}
+
+@media (min-width: 640px) {
+  .category-scroll__emoji { font-size: 1.25rem; }
+}

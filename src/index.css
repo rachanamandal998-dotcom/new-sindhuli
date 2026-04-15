@@ -1,28 +1,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-/* Tailwind (Vite modern plugin handles this) */
+/* Tailwind */
 @import "tailwindcss";
 
 /* ===== BASE THEME VARIABLES ===== */
 @layer base {
   :root {
+    /* BACKGROUND */
     --background: 0 0% 98%;
     --foreground: 220 20% 10%;
 
+    /* CARD */
     --card: 0 0% 100%;
     --card-foreground: 220 20% 10%;
 
-    --primary: 33 100% 50%;
+    /* 🔥 BRAND COLORS (Sindhuli Orange) */
+    --primary: 32 100% 50%;        /* #FF8C00 */
+    --primary-dark: 32 100% 45%;   /* #E67600 */
+    --primary-light: 32 100% 60%;
     --primary-foreground: 0 0% 100%;
 
+    /* UI COLORS */
     --muted: 220 14% 96%;
     --muted-foreground: 220 10% 46%;
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 33 100% 50%;
+
+    /* 🔥 RING (focus color) */
+    --ring: 32 100% 50%;
   }
 
+  /* ===== DARK MODE ===== */
   .dark {
     --background: 220 20% 6%;
     --foreground: 0 0% 95%;
@@ -30,7 +39,10 @@
     --card: 220 20% 10%;
     --card-foreground: 0 0% 95%;
 
-    --primary: 33 100% 50%;
+    /* keep brand same */
+    --primary: 32 100% 50%;
+    --primary-dark: 32 100% 45%;
+    --primary-light: 32 100% 60%;
     --primary-foreground: 0 0% 100%;
 
     --muted: 220 14% 16%;
@@ -38,7 +50,8 @@
 
     --border: 220 14% 16%;
     --input: 220 14% 16%;
-    --ring: 33 100% 50%;
+
+    --ring: 32 100% 50%;
   }
 }
 
@@ -52,5 +65,43 @@
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
     font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+}
+
+/* ===== BRAND UTILITIES (🔥 IMPORTANT) ===== */
+@layer utilities {
+
+  /* Gradient button */
+  .btn-gradient {
+    background: linear-gradient(135deg, #FF8C00, #E67600);
+    color: white;
+    box-shadow: 0 8px 24px rgba(255, 140, 0, 0.35);
+    transition: all 0.3s ease;
+  }
+
+  .btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 140, 0, 0.45);
+  }
+
+  /* Orange text */
+  .text-brand {
+    color: #FF8C00;
+  }
+
+  /* Orange background */
+  .bg-brand {
+    background-color: #FF8C00;
+    color: white;
+  }
+
+  /* Soft orange background */
+  .bg-brand-soft {
+    background-color: rgba(255, 140, 0, 0.1);
+  }
+
+  /* Border */
+  .border-brand {
+    border-color: #FF8C00;
   }
 }

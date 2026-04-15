@@ -1,0 +1,26 @@
+.explore {
+  min-height: 100vh;
+  background: hsl(var(--background));
+  padding-bottom: 5rem;
+}
+
+@media (min-width: 768px) {
+  .explore { padding-bottom: 2rem; }
+}
+
+.explore__main {
+  margin: 0 auto;
+  max-width: 80rem;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .explore__main { padding: 1.5rem; gap: 1.5rem; }
+}
+
+@media (min-width: 768px) {
+  .explore__main { padding: 1.5rem; }
+}
